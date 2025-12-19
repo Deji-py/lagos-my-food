@@ -315,7 +315,7 @@ export default function Header() {
               >
                 <div className="pt-4 pb-4 flex flex-col gap-3">
                   <motion.a
-                    href="#"
+                    href="/"
                     custom={0}
                     variants={itemVariants}
                     initial="hidden"
