@@ -106,8 +106,8 @@ export const useRefreshWalletTransactions = () => {
 // Initialize wallet funding hook
 export const useInitializeWalletFunding = () => {
   return useMutation({
-    mutationFn: async (amount: number) => {
-      const response = await walletService.initializeWalletFunding({ amount });
+    mutationFn: async (payload: { amount: number; callback_url: string }) => {
+      const response = await walletService.initializeWalletFunding(payload);
       return response as any;
     },
     onSuccess: (data) => {

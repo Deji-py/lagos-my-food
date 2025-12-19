@@ -78,11 +78,11 @@ function Payment() {
   // Success state
   if (data?.data) {
     const { amount, new_balance } = data.data;
-    const amountInNaira = (amount / 100).toLocaleString("en-US", {
+    const amountInNaira = amount.toLocaleString("en-US", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
-    const balanceInNaira = (new_balance / 100).toLocaleString("en-US", {
+    const balanceInNaira = new_balance.toLocaleString("en-US", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });

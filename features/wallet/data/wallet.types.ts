@@ -58,6 +58,7 @@ export type WalletTransactionsResponse = Transaction[];
 // Wallet funding initialization request
 export interface InitializeWalletFundingRequest {
   amount: number;
+  callback_url: string;
 }
 
 // Wallet funding initialization response

@@ -58,14 +58,23 @@ function WalletCard() {
     // Convert Naira to kobo (multiply by 100)
     const amountInKobo = Math.round(parseFloat(fundAmount));
 
-    initializeFunding(amountInKobo, {
-      onSuccess: (data) => {
-        // Redirect to Paystack checkout
-        if (data.data?.authorization_url) {
-          window.location.href = data.data.authorization_url;
-        }
-      },
-    });
+    // const callback_url = `${window.location.origin}/payment/verify`;
+    // Get current origin for callback URL
+    const callbackUrl = `${
+      typeof window !== "undefined" ? window.location.origin : ""
+    }/payment/verify`;
+
+    initializeFunding(
+      { amount: amountInKobo, callback_url: callbackUrl },
+      {
+        onSuccess: (data) => {
+          // Redirect to Paystack checkout
+          if (data.data?.authorization_url) {
+            window.location.href = data.data.authorization_url;
+          }
+        },
+      }
+    );
   };
 
   return (
