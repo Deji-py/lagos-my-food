@@ -335,7 +335,7 @@ export default function Header() {
                     Shop
                   </motion.a>
                   <motion.a
-                    href="#"
+                    href="/account"
                     custom={2}
                     variants={itemVariants}
                     initial="hidden"

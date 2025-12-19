@@ -32,7 +32,7 @@ function Account() {
 
   if (!isAuthenticated) {
     return (
-      <div className="w-full min-h-fit py-20 flex items-center justify-center p-4 bg-gradient-to-br from-white to-neutral-50">
+      <div className="w-full min-h-fit py-20 flex items-center justify-center p-4 ">
         <div className="w-full flex flex-col justify-center items-center max-w-md">
           {/* Content */}
 

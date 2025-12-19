@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import { useLogin } from "../data/auth.hooks";
 import { LoginFormData, loginSchema } from "../validation/auth.schema";
+import PasswordInput from "@/components/ui/password-input";
 
 export function LoginForm({
   className,
@@ -92,7 +93,7 @@ export function LoginForm({
                   Forgot your password?
                 </Link>
               </div>
-              <Input
+              <PasswordInput
                 {...field}
                 id="password"
                 type="password"
