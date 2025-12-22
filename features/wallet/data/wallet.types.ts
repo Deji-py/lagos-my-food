@@ -89,3 +89,26 @@ export interface VerifyWalletFundingResponse {
     new_balance: number;
   };
 }
+
+// Virtual Account types
+export interface VirtualAccount {
+  id: string;
+  user_email: string;
+  account_number: string;
+  account_name: string;
+  bank_name: string;
+  bank_code: string;
+  is_active: boolean;
+  created_at: string;
+}
+
+export interface VirtualAccountResponse {
+  id: string;
+  user_email: string;
+  account_number: string;
+  account_name: string;
+  bank_name: string;
+  bank_code: string;
+  is_active: boolean;
+  created_at: string;
+}

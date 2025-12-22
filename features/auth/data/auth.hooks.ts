@@ -64,7 +64,8 @@ export const useRegister = () => {
         credentials.email,
         credentials.password,
         credentials.first_name,
-        credentials.last_name
+        credentials.last_name,
+        credentials.phone_number
       );
       return response as RegisterResponse;
     },

@@ -26,6 +26,7 @@ import {
 import { useLogout } from "@/features/auth/data/auth.hooks";
 import { useAuthStore } from "@/features/auth/state/auth.store";
 import { Separator } from "../ui/separator";
+import { useCartStore } from "@/features/cart/state/cart.store";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -33,7 +34,12 @@ export default function Header() {
   const router = useRouter();
 
   const session = useAuthStore((state) => state.session);
+
   const { mutate: logout, isPending: isLoggingOut } = useLogout();
+
+  // Get total items from cart store
+  const getTotalItems = useCartStore((state) => state.getTotalItems);
+  const totalCartItems = getTotalItems();
 
   const menuVariants = {
     hidden: {
@@ -190,12 +196,12 @@ export default function Header() {
 
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center gap-8">
-              <a
-                href="#"
+              <Link
+                href="/"
                 className="text-neutral-700 hover:text-primary text-sm font-medium"
               >
                 Home
-              </a>
+              </Link>
               <a
                 href="#"
                 className="text-neutral-700 hover:text-primary text-sm font-medium"
@@ -230,7 +236,7 @@ export default function Header() {
               <button className="relative p-2 text-neutral-600 hover:text-primary">
                 <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6" />
                 <span className="absolute top-0 right-0 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">
-                  0
+                  {totalCartItems}
                 </span>
               </button>
 

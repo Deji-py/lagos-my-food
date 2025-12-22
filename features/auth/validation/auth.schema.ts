@@ -36,6 +36,11 @@ export const registerSchema = z
     confirmPassword: z
       .string()
       .min(1, { message: "Please confirm your password" }),
+    phone_number: z
+      .string()
+      .min(10, "Phone number must be 10 digits")
+      .max(10, "Phone number must be 10 digits")
+      .regex(/^[0-9]{10}$/, "Phone number must contain only digits"),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords don't match",

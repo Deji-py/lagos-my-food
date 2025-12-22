@@ -141,7 +141,7 @@ function WalletCard() {
                 className="bg-white hover:bg-white/80 text-black text-xs font-semibold shrink-0 gap-1"
               >
                 <Plus className="w-3 h-3" />
-                <span className="hidden sm:inline">Fund</span>
+                <span>Fund</span>
               </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[400px]">

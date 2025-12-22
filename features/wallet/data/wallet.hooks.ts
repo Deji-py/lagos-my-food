@@ -11,6 +11,7 @@ export const walletQueryKeys = {
   all: ["wallet"] as const,
   details: () => [...walletQueryKeys.all, "details"] as const,
   transactions: () => [...walletQueryKeys.all, "transactions"] as const,
+  virtualAccount: () => [...walletQueryKeys.all, "virtualAccount"] as const,
 };
 
 // Get wallet details hook
@@ -30,6 +31,16 @@ export const useWalletTransactions = () => {
     queryFn: () => walletService.getWalletTransactions(),
     staleTime: 5 * 60 * 1000, // 5 minutes
     gcTime: 10 * 60 * 1000, // 10 minutes
+  });
+};
+
+// Get virtual account details hook
+export const useVirtualAccountDetails = () => {
+  return useQuery({
+    queryKey: walletQueryKeys.virtualAccount(),
+    queryFn: () => walletService.getVirtualAccountDetails(),
+    staleTime: 10 * 60 * 1000, // 10 minutes
+    gcTime: 30 * 60 * 1000, // 30 minutes
   });
 };
 
@@ -98,6 +109,19 @@ export const useRefreshWalletTransactions = () => {
     refetch: () => {
       return queryClient.invalidateQueries({
         queryKey: walletQueryKeys.transactions(),
+      });
+    },
+  };
+};
+
+// Refetch virtual account details hook (for manual refresh)
+export const useRefreshVirtualAccountDetails = () => {
+  const queryClient = useQueryClient();
+
+  return {
+    refetch: () => {
+      return queryClient.invalidateQueries({
+        queryKey: walletQueryKeys.virtualAccount(),
       });
     },
   };

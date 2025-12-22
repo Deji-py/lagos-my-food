@@ -33,6 +33,7 @@ export function RegisterForm({
       first_name: "",
       last_name: "",
       email: "",
+      phone_number: "",
       password: "",
       confirmPassword: "",
     },
@@ -45,6 +46,7 @@ export function RegisterForm({
         password: values.password,
         first_name: values.first_name,
         last_name: values.last_name,
+        phone_number: values.phone_number,
       },
       {
         onSuccess: () => {
@@ -122,6 +124,37 @@ export function RegisterForm({
                 disabled={isPending}
                 aria-invalid={fieldState.invalid}
               />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+
+        <Controller
+          name="phone_number"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor="phone_number">Phone Number</FieldLabel>
+              <div className="relative">
+                <div className="absolute bg-primary/10 text-xs rounded-l-lg border pr-2 inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                  <span className="text-primary font-semibold">+234</span>
+                </div>
+                <Input
+                  {...field}
+                  id="phone_number"
+                  type="tel"
+                  placeholder="8012345678"
+                  disabled={isPending}
+                  aria-invalid={fieldState.invalid}
+                  className="pl-16"
+                  maxLength={10}
+                  onChange={(e) => {
+                    // Only allow numbers
+                    const value = e.target.value.replace(/\D/g, "");
+                    field.onChange(value);
+                  }}
+                />
+              </div>
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}

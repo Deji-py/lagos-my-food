@@ -41,7 +41,7 @@ function LatestCategory() {
 
   return (
     <div className="w-full flex flex-col justify-center items-center  lg:py-8 sm:py-0">
-      <div className="w-full px-2 relative overflow-hidden max-w-7xl">
+      <div className="w-full lg:px-0 px-2 relative overflow-hidden max-w-7xl">
         {/* Header */}
         <div className="flex pl-2 pr-2 items-end justify-between pb-4">
           <div>

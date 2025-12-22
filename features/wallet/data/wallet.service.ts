@@ -8,6 +8,7 @@ import {
   InitializeWalletFundingResponse,
   VerifyWalletFundingRequest,
   VerifyWalletFundingResponse,
+  VirtualAccountResponse,
 } from "./wallet.types";
 
 // Wallet service using function closure pattern
@@ -52,6 +53,12 @@ export const createWalletService = () => {
       payload: VerifyWalletFundingRequest
     ): Promise<VerifyWalletFundingResponse> => {
       const response = await authAxios.post("/payment/wallet/verify/", payload);
+      return response.data;
+    },
+
+    // Get virtual account details
+    getVirtualAccountDetails: async (): Promise<VirtualAccountResponse> => {
+      const response = await authAxios.get("/payment/virtual-account/");
       return response.data;
     },
   };

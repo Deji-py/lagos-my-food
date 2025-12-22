@@ -19,7 +19,8 @@ export const createAuthService = () => {
       email: string,
       password: string,
       first_name: string,
-      last_name: string
+      last_name: string,
+      phone_number?: string
     ) => {
       const response = await axiosInstance.post(
         "/account/staff-registration/",
@@ -29,6 +30,7 @@ export const createAuthService = () => {
           password2: password,
           first_name: first_name,
           last_name: last_name,
+          phone_number: phone_number,
         }
       );
       return response.data;
